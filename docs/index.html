@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#123c31">
+<meta name="theme-color" content="#154a39">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="日和茶舖">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <meta name="description" content="在台南巷口的日和茶舖，悠閒地為街坊泡茶，或挑戰四個尖峰時段，限時完成多杯訂單。">
 <title>日和茶舖｜巷口的手搖時光</title>
 <link rel="icon" href="art/leaf.svg">
@@ -12,6 +18,7 @@
 <link rel="preload" as="image" href="art/guests.webp" fetchpriority="high">
 <link rel="stylesheet" href="game.css">
 <link rel="stylesheet" href="rush.css">
+<link rel="stylesheet" href="pwa.css">
 </head>
 <body>
 <div id="rushBar" aria-label="尖峰挑戰狀態"></div>
@@ -45,6 +52,7 @@
 <script defer src="glass.js"></script>
 <script defer src="shift.js"></script>
 <script defer src="rush.js"></script>
+<script defer src="pwa.js"></script>
 <script defer src="game.js"></script>
 </body>
 </html>

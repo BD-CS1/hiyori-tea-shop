@@ -466,6 +466,10 @@ function pop(page){
  let title='',body='';
  const extra=rushMenu(page);
  if(extra)[title,body]=extra;
+ else if(page==='pwa'&&window.teaApp){
+  title='安裝與離線遊玩';
+  body=window.teaApp.panel()
+ }
  else if(page==='recipes'){
   title='日和茶譜';
   body='<div class="guideText">依照訂單選茶底。少冰依下列茶量，去冰多 50 ml，正常冰少 50 ml。珍珠或茶凍另加 $10。</div><div class="menuGrid">'+recipes.map((name,i)=>'<div class="recipe '+(i===o.recipe?'today':'')+'"><canvas id="sample'+i+'"></canvas><div><b>'+name+'</b><span>'+teaNames[i%3]+' '+[350,250,300][Math.floor(i/3)]+' ml</span><span>'+opts.flavor[Math.floor(i/3)]+' ・ $'+basePrice[i]+'</span></div>'+(state.stamps.includes(i)?icon('star','stamp'):'')+'</div>').join('')+'</div><div class="bookBottom"><span>'+icon('star')+'五星收藏 '+state.stamps.length+' / 9</span>'+btn('help','玩法說明','tip','creamBtn')+'</div>'
@@ -486,10 +490,14 @@ function pop(page){
    btn('help','玩法說明','tip','setting')+
    (fs?btn('full',document.fullscreenElement?'退出全螢幕':'全螢幕','expand','setting'):'')+
    (!usingStreet()||phase==='serve'?btn('confirm','重做這杯','undo','setting'):'')+
-   '</div><p class="note">'+(storageOK&&shiftStorage?'進度已自動儲存在這台裝置的瀏覽器。':'瀏覽器無法儲存進度，關閉頁面後將會重設。')+'</p>'+btn('resume',rush?'繼續挑戰':'繼續營業','play')
+   '</div>'+(window.teaApp?.entry()||'')+'<p class="note">'+(storageOK&&shiftStorage?'進度已自動儲存在這台裝置的瀏覽器。':'瀏覽器無法儲存進度，關閉頁面後將會重設。')+'</p>'+btn('resume',rush?'繼續挑戰':'繼續營業','play')
  }
  modal.innerHTML='<div class="sheet"><header><h2 id="modalTitle">'+icon(page==='modes'?'bolt':'leaf')+title+'</h2>'+roundBtn('resume','關閉','close')+'</header>'+body+'</div>';
  if(page==='list')drawRow(modal);
+ if(page==='pause'||page==='pwa'){
+  window.teaApp?.render();
+  if(page==='pwa')window.teaApp?.check()
+ }
  if(page==='recipes')recipes.forEach((_,i)=>drawSmall($('sample'+i),{...makeOrder(0,i,0,2,1)}));
  modal.querySelector('button').focus({preventScroll:true});modal.scrollTop=0
 }
@@ -501,6 +509,9 @@ modal.addEventListener('click',async e=>{
  }
  if(!op)return;sound.start();sound.fx('tap');
  if(handleRushMenu(op))return;
+ if(op==='pwa'||op==='pause'){pop(op);return}
+ if(op==='installApp'){window.teaApp?.install();return}
+ if(op==='retryApp'){window.teaApp?.retry();return}
  if(op==='resume'){modal.close();return}
  if(op==='redo'){modal.close();redo();return}
  if(['pause','confirm','help','recipes'].includes(op)){pop(op);return}

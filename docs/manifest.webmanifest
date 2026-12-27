@@ -1,0 +1,37 @@
+{
+  "name": "日和茶舖｜巷口的手搖時光",
+  "short_name": "日和茶舖",
+  "lang": "zh-Hant-TW",
+  "description": "在台南巷口接單、調茶、搖杯。悠閒經營自己的茶舖，或在四關尖峰挑戰中限時出杯。",
+  "id": "/hiyori-tea-shop/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#154a39",
+  "background_color": "#154a39",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "icons/tea-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/tea-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/tea-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
