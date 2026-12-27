@@ -4,20 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#123c31">
-<meta name="description" content="在台南巷口的日和茶舖，接下五位街坊的訂單，親手為他們調一杯茶。">
+<meta name="description" content="在台南巷口的日和茶舖，悠閒地為街坊泡茶，或挑戰四個尖峰時段，限時完成多杯訂單。">
 <title>日和茶舖｜巷口的手搖時光</title>
 <link rel="icon" href="art/leaf.svg">
 <link rel="preload" as="image" href="art/counter.webp" media="(min-aspect-ratio: 841/1000)" fetchpriority="high">
 <link rel="preload" as="image" href="art/portrait-shop.webp" media="(max-aspect-ratio: 21/25)" fetchpriority="high">
 <link rel="preload" as="image" href="art/guests.webp" fetchpriority="high">
 <link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="rush.css">
 </head>
 <body>
+<div id="rushBar" aria-label="尖峰挑戰狀態"></div>
 <main id="game" aria-label="日和茶舖">
   <div id="world" aria-hidden="true">
     <div id="street">
       <div id="scene">
         <div id="outside"></div>
+        <div id="queue"></div>
         <div id="guest"><div id="portrait"></div></div>
         <div id="table"></div>
         <div id="reflection"></div>
@@ -40,6 +43,8 @@
 <audio id="track" src="sounds/hiyori.mp3" loop preload="none"></audio>
 <script defer src="base.js"></script>
 <script defer src="glass.js"></script>
+<script defer src="shift.js"></script>
+<script defer src="rush.js"></script>
 <script defer src="game.js"></script>
 </body>
 </html>

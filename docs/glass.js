@@ -111,6 +111,9 @@ function glass(c,x,bottom,h,drink,time,attributes={}){
     if(jelly)cube(c,xx,yy,33,k,true);else teaPearl(c,xx,yy,12+noise(k*5)*2);
    }
   }
+  if(drink.second===2){
+   for(let n=0;n<9;n++)cube(c,(n%5-2)*34+noise(n)*8,-64-24*Math.floor(n/5)-noise(n)*11,30,n,true);
+  }
   if(flavor===2)lemon(c,51,y+94,51);
   if(!mini)for(let j=0;j<33;j++){
    let xx=(noise(j*32)-.5)*157,yy=(y+25)*((noise(j*18)+t*(.025+noise(j)*.04))%1)-21;

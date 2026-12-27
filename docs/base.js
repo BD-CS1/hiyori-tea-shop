@@ -128,6 +128,7 @@ const sound=(()=>{
   env.gain.setTargetAtTime(0,ctx.currentTime,.014);node.stop(ctx.currentTime+.07);loop=null;
  }
  function fx(s){
+  if(s==='warn'){tone(680,.12,.18,0,410,'triangle');tone(680,.12,.24,.155,350,'triangle')}
   if(s==='tap'){tone(590,.065,.1,0,320);tone(980,.024,.07)}
   if(s==='bell'){tone(1340,.105,1.3);tone(2702,.034,.65);tone(2015,.037,.9,.1)}
   if(s==='chime'){tone(1910,.057,1.55);tone(2432,.035,1.4,.14);tone(3215,.018,1,.21)}
