@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#123c31">
+<meta name="description" content="在台南巷口的日和茶舖，接下五位街坊的訂單，親手為他們調一杯茶。">
+<title>日和茶舖｜巷口的手搖時光</title>
+<link rel="icon" href="art/leaf.svg">
+<link rel="preload" as="image" href="art/counter.webp" media="(min-aspect-ratio: 841/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="art/portrait-shop.webp" media="(max-aspect-ratio: 21/25)" fetchpriority="high">
+<link rel="preload" as="image" href="art/guests.webp" fetchpriority="high">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main id="game" aria-label="日和茶舖">
+  <div id="world" aria-hidden="true">
+    <div id="street">
+      <div id="scene">
+        <div id="outside"></div>
+        <div id="guest"><div id="portrait"></div></div>
+        <div id="table"></div>
+        <div id="reflection"></div>
+        <div id="steam"></div>
+      </div>
+    </div>
+    <div id="brewers"><div id="urns"></div><div id="oak"></div></div>
+    <div id="kitchen"></div>
+    <div id="light"></div>
+    <div id="vignette"></div>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="action"></div>
+  <div id="hud"></div>
+  <div id="ticket"></div>
+  <div id="message" aria-live="polite" role="status"></div>
+  <div id="curtain"></div>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<audio id="track" src="sounds/hiyori.mp3" loop preload="none"></audio>
+<script defer src="base.js"></script>
+<script defer src="glass.js"></script>
+<script defer src="game.js"></script>
+</body>
+</html>
